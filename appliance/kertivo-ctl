@@ -1,0 +1,4 @@
+#!/bin/sh
+# kertivo-ctl : console de l'appliance kertivo (root) : moteur commun ksocle.appliance, déclaration kertivo_socle. -P : pas le dossier
+# courant ; -B : rien d'écrit à côté du code ; -s : pas le site Python de l'utilisateur ; PYTHONPATH limité à la déclaration et à ksocle, jamais au code de l'appli.
+PYTHONPATH=/usr/lib/kertivo-socle:/usr/lib/kertivo/app/_vendor exec /usr/bin/python3 -B -P -s -m ksocle.appliance kertivo_socle "$@"

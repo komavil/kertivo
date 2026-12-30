@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# kertivo — défi ACME http-01 (facultatif) : active le répondeur intégré (8081, ne sert que
+# /.well-known/acme-challenge/<jeton> des défis en cours) et le publie sur le port 80 de l'hôte.
+#   docker compose -f docker-compose.yml -f docker-compose.acme.yml up -d
+# ou, dans .env : COMPOSE_FILE=docker-compose.yml:docker-compose.acme.yml
+# Inutile pour les règles dns-01 et l'autorité interne.
+services:
+  kertivo:
+    environment:
+      KERTIVO_PORT_ACME: "8081"
+    ports:
+    - ${KERTIVO_ECOUTE_ACME:-0.0.0.0}:${KERTIVO_PORT_ACME_HOTE:-80}:8081

@@ -1,0 +1,135 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<html lang="fr" data-appli="kertivo">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <!-- langue et thème du navigateur (localStorage kertivo.lang / kertivo.theme), posés avant le premier rendu -->
+  <script src="/socle/prefs.js"></script>
+  <title>kertivo</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/charte/charte.css">
+  <link rel="stylesheet" href="/socle/socle.css">
+  <link rel="stylesheet" href="/socle/aide.css">
+  <link rel="stylesheet" href="/socle/setup.css">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body class="mode-plein">
+<!-- Pictogrammes de kertivo (dessin maison, trait 1,6, grille 24). Aucune ressource externe. -->
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+  <symbol id="i-dash" viewBox="0 0 24 24"><path d="M3.5 15a8.5 8.5 0 0 1 17 0"/><path d="m12 15 4.2-4.2"/><circle cx="12" cy="15" r="1.4"/><path d="M4 19.5h16"/></symbol>
+  <symbol id="i-cert" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M7 8.5h10M7 12h5"/><circle cx="16.5" cy="15.5" r="2.6"/><path d="m15 17.8-.8 3.7 2.3-1.2 2.3 1.2-.8-3.7"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="7" rx="1"/><rect x="3.5" y="13.5" width="17" height="7" rx="1"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></symbol>
+  <symbol id="i-rule" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.9-6.4L20.5 8"/><path d="M20.5 3v5h-5"/><path d="M12 8v4l2.8 1.8"/></symbol>
+  <symbol id="i-journal" viewBox="0 0 24 24"><path d="M7 3.5h10.5A1.5 1.5 0 0 1 19 5v14.5a1 1 0 0 1-1 1H7.5A2.5 2.5 0 0 1 5 18V5.5"/><path d="M9 8h6M9 11.5h6M9 15h4"/></symbol>
+  <symbol id="i-ca" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><circle cx="12" cy="11" r="2.6"/><path d="M12 13.6V17"/></symbol>
+  <symbol id="i-acme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-chev-d" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.9-6.4L20.5 8"/><path d="M20.5 3v5h-5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12.5M7 10.5l5 5 5-5M4 20.5h16"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20.5V8M7 13l5-5 5 5M4 3.5h16"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="1.5"/><path d="M16 8V4.5A1.5 1.5 0 0 0 14.5 3h-10A1.5 1.5 0 0 0 3 4.5v10A1.5 1.5 0 0 0 4.5 16H8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4.5M12 17h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16.5v-5M12 8h.01"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M7.5 13.5h2M11 13.5h2M14.5 13.5h2M7.5 17h2M11 17h2"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9.5 5-9.5 5-9.5-5z"/><path d="m2.5 13 9.5 5 9.5-5"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M16 7l3 3M14 9l2 2"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></symbol>
+  <symbol id="i-chain" viewBox="0 0 24 24"><rect x="4" y="3" width="10" height="6" rx="1"/><rect x="10" y="15" width="10" height="6" rx="1"/><path d="M9 9v3h6v3"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5M12 7.5V12l3.5 2"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2.5H6.2A1.2 1.2 0 0 0 5 3.7v16.6a1.2 1.2 0 0 0 1.2 1.2h11.6a1.2 1.2 0 0 0 1.2-1.2V7.5z"/><path d="M14 2.5v5h5"/></symbol>
+  <symbol id="i-csv" viewBox="0 0 24 24"><path d="M14 2.5H6.2A1.2 1.2 0 0 0 5 3.7v16.6a1.2 1.2 0 0 0 1.2 1.2h11.6a1.2 1.2 0 0 0 1.2-1.2V7.5z"/><path d="M14 2.5v5h5M8.5 12.5h7M8.5 16h7M12 12.5V19"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 3.5h6l-1 6 3 3v1.5H7V12.5l3-3z"/><path d="M12 15v6"/></symbol>
+  <symbol id="i-vmware" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12"/></symbol>
+  <symbol id="i-proxmox" viewBox="0 0 24 24"><path d="m4 4 8 8-8 8M20 4l-8 8 8 8"/></symbol>
+  <symbol id="i-hyperv" viewBox="0 0 24 24"><path d="M3 5.6 10.5 4.5v7H3zM12.5 4.2 21 3v8.5h-8.5zM3 13h7.5v7L3 18.9zM12.5 13H21v8l-8.5-1.2z"/></symbol>
+  <symbol id="i-xcpng" viewBox="0 0 24 24"><path d="m4 4 16 16M20 4 4 20"/><circle cx="12" cy="12" r="9"/></symbol>
+  <symbol id="i-kvm" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12.5" rx="1.5"/><path d="M8 20.5h8M12 16.5v4M7 8.5l3 2-3 2M12 12.5h4"/></symbol>
+  <symbol id="i-bmc" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1"/><path d="M7 10h4v4H7zM14 10h4M14 14h4M6 21v-3M18 21v-3"/></symbol>
+  <symbol id="i-switch" viewBox="0 0 24 24"><rect x="2.5" y="8.5" width="19" height="7" rx="1"/><path d="M6 12h.01M9 12h.01M12 12h.01M15 12h.01M18 12h.01M7 8.5V5M17 8.5V5M7 15.5V19M17 15.5V19"/></symbol>
+  <symbol id="i-appli" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="1.5"/><path d="M2.5 8h19M6 6h.01M8.5 6h.01"/></symbol>
+  <symbol id="i-annuaire" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="1.5"/><path d="M8 3.5v17M11.5 8h5M11.5 12h5M11.5 16h3"/></symbol>
+  <symbol id="i-autre" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="i-rdp" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12.5" rx="1.5"/><path d="M8 20.5h8M12 16.5v4M8 10.5h8M13 7.5l3 3-3 3"/></symbol>
+</svg>
+
+<header class="topbar" id="topbar">
+  <button class="tb-btn nav-toggle" id="nav-toggle" type="button" data-i18n-attr="title:tb.menu aria-label:tb.menu"><svg class="ico"><use href="#i-menu"/></svg></button>
+  <a class="brand" href="#/" id="tb-brand">
+    <img class="logo-img" src="/logo-sombre.svg" alt="" width="28" height="28">
+    <span class="product">kertivo</span>
+  </a>
+  <span class="host-chip"><svg class="ico"><use href="#i-cert"/></svg><span data-i18n="tb.sous_titre"></span></span>
+  <form class="tb-search" id="tb-search" role="search" autocomplete="off">
+    <svg class="ico"><use href="#i-search"/></svg>
+    <input type="search" id="tb-q" data-i18n-attr="aria-label:tb.recherche_aria">
+    <label class="tb-indice" for="tb-q" data-i18n="tb.recherche"></label>
+  </form>
+  <span class="topbar-spacer"></span>
+  <a class="tb-alerte" id="tb-alerte" href="#/certificates?etat=expire" hidden><svg class="ico"><use href="#i-alert"/></svg><span id="tb-alerte-n"></span></a>
+  <span class="tb-ver" id="tb-ver"></span>
+  <div class="tb-user-zone">
+    <button type="button" class="tb-user" id="tb-user" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-user">
+      <span class="avatar" id="tb-avatar">?</span>
+      <span class="tb-ident"><span id="tb-nom"></span><span class="tb-role" id="tb-role"></span></span>
+      <svg class="ico chevron"><use href="#i-chev-d"/></svg>
+    </button>
+    <div class="menu-user" id="menu-user" role="menu" hidden></div>
+  </div>
+</header>
+<div class="shell" id="shell">
+  <nav class="sidenav" id="sidenav" data-i18n-attr="aria-label:nav.aria">
+    <div class="nav-group">
+      <div class="nav-group-title" data-i18n="nav.g_inventaire"></div>
+      <a class="nav-item" href="#/" data-route=""><svg class="ico ico-cyan"><use href="#i-dash"/></svg><span data-i18n="nav.tableau"></span></a>
+      <a class="nav-item" href="#/certificates" data-route="certificates"><svg class="ico ico-cyan"><use href="#i-cert"/></svg><span data-i18n="nav.certificats"></span><span class="nav-count" id="nav-n-certs"></span></a>
+      <a class="nav-item" href="#/targets" data-route="targets"><svg class="ico ico-cyan"><use href="#i-target"/></svg><span data-i18n="nav.cibles"></span><span class="nav-count nav-count-ko" id="nav-n-cibles"></span></a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title" data-i18n="nav.g_renouvellement"></div>
+      <a class="nav-item" href="#/rules" data-route="rules"><svg class="ico ico-green"><use href="#i-rule"/></svg><span data-i18n="nav.regles"></span></a>
+      <a class="nav-item" href="#/renewals" data-route="renewals"><svg class="ico ico-green"><use href="#i-journal"/></svg><span data-i18n="nav.journal"></span></a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title" data-i18n="nav.g_pki"></div>
+      <a class="nav-item" href="#/authorities" data-route="authorities"><svg class="ico ico-magenta"><use href="#i-ca"/></svg><span data-i18n="nav.autorites"></span></a>
+      <a class="nav-item" href="#/acme" data-route="acme"><svg class="ico ico-magenta"><use href="#i-acme"/></svg><span data-i18n="nav.acme"></span></a>
+    </div>
+    <!-- Infrastructure (Ports) puis Administration, remplis selon le rôle par socleNavAdmin() : en dernier -->
+    <div class="nav-group" id="nav-admin" hidden></div>
+    <button type="button" class="nav-maj" id="nav-maj" hidden><span class="pastille-maj"></span><span id="nav-maj-txt"></span></button>
+    <div class="nav-foot" id="nav-foot"></div>
+  </nav>
+  <main class="main" id="main"></main>
+</div>
+<!-- Écran plein : assistant de premier démarrage ou connexion (socle/socle.js) ; l'appli n'est montrée qu'une fois connecté -->
+<div id="plein" class="plein"><div class="chargement plein-attente"><span class="roue"></span><span data-i18n="commun.chargement"></span></div></div>
+<div class="nav-scrim" id="nav-scrim" hidden></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="/i18n.js"></script>
+<script src="/noyau.js"></script>
+<script src="/socle/i18n.js"></script>
+<script src="/socle/aide.js"></script>
+<script src="/socle/setup.js"></script>
+<script src="/socle/socle.js"></script>
+<script src="/socle/voies.js"></script>
+<script src="/ksocle/appliance/immuable.js"></script>
+<script src="/ports-data.js"></script>
+<script src="/ports-view.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
