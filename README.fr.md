@@ -8,6 +8,10 @@
 **Tous vos certificats au même endroit**, avec alerte avant expiration et renouvellement.
 Version 0.0.1-alpha. *[English](README.md)*
 
+| Tableau de bord | Certificats |
+|---|---|
+| ![Tableau de bord](docs/images/dashboard-fr-dark.png) | ![Certificats](docs/images/certificates-fr-dark.png) |
+
 ## Installation
 
 [Dernière version](https://github.com/komavil/kertivo/releases)

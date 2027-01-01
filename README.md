@@ -8,6 +8,10 @@
 **All your certificates in one place**, with alerts before expiry and renewal.
 Version 0.0.1-alpha. *[Français](README.fr.md)*
 
+| Dashboard | Certificates |
+|---|---|
+| ![Dashboard](docs/images/dashboard-en-dark.png) | ![Certificates](docs/images/certificates-en-dark.png) |
+
 ## Install
 
 [Latest release](https://github.com/komavil/kertivo/releases)
