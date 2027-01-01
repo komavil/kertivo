@@ -7,7 +7,7 @@
 # n'en a pas besoin) : désactivé et non publié par défaut ; l'activer = ajouter le fichier docker-compose.acme.yml
 #   docker compose -f docker-compose.yml -f docker-compose.acme.yml up -d   (ou COMPOSE_FILE dans .env)
 # (port 80 de l'hôte vers le répondeur 8081 du conteneur, qui ne sert que /.well-known/acme-challenge/).
-# Premier accès : assistant de premier démarrage, code d'enrôlement dans `docker logs kertivo` (ou compte créé depuis
+# Premier accès : assistant de premier démarrage, code de premier accès dans `docker logs kertivo` (ou compte créé depuis
 # le secret kertivo_admin_password). Secours : docker exec kertivo kertivo-ctl reset-admin
 # Clé maîtresse du coffre (identifiants des équipements, clés des autorités) : créée dans <données>/secrets/ au premier
 # démarrage, ou fournie par le secret kertivo_cle_maitre (KERTIVO_CLE_MAITRE_FILE).
