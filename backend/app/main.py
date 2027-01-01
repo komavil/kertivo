@@ -106,7 +106,10 @@ verifier_temoin(coffre, base)
 autorite = Autorite(base, coffre)
 appli = Appli.depuis_env("kertivo", VERSION, base=DONNEES / "socle.sqlite")
 appli.confirmer_acces = True             # identité redemandée pour ouvrir un accès, changer ou lire une sauvegarde
+appli.corps_max = MAX_CORPS
 socle = Socle(appli, surveillance.TITRES)
+# la route compte elle-même (certs.MAX_PEM)
+socle.envois["/api/v1/targets/{cid}/import"] = None
 repondeur = RepondeurHttp("0.0.0.0", port_acme()) if port_acme() else None
 
 
