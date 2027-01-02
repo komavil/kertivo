@@ -5,6 +5,8 @@
   </picture>
 </h1>
 
+**by [Komavil](https://komavil.eu)** · [GitHub](https://github.com/komavil) · [YouTube](https://www.youtube.com/@komavil)
+
 **All your certificates in one place**, with alerts before expiry and renewal.
 Version 0.0.1-alpha. *[Français](README.fr.md)*
 
